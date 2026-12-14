@@ -1898,6 +1898,74 @@ func (_c *MockmeilisearchServiceManager_GetSearchRule_Call) RunAndReturn(run fun
 	return _c
 }
 
+// GetSearchRuleTarget provides a mock function for the type MockmeilisearchServiceManager
+func (_mock *MockmeilisearchServiceManager) GetSearchRuleTarget(ctx context.Context, uid string) (*meilisearch.SearchRuleTarget, error) {
+	ret := _mock.Called(ctx, uid)
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetSearchRuleTarget")
+	}
+
+	var r0 *meilisearch.SearchRuleTarget
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string) (*meilisearch.SearchRuleTarget, error)); ok {
+		return returnFunc(ctx, uid)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string) *meilisearch.SearchRuleTarget); ok {
+		r0 = returnFunc(ctx, uid)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*meilisearch.SearchRuleTarget)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string) error); ok {
+		r1 = returnFunc(ctx, uid)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockmeilisearchServiceManager_GetSearchRuleTarget_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetSearchRuleTarget'
+type MockmeilisearchServiceManager_GetSearchRuleTarget_Call struct {
+	*mock.Call
+}
+
+// GetSearchRuleTarget is a helper method to define mock.On call
+//   - ctx context.Context
+//   - uid string
+func (_e *MockmeilisearchServiceManager_Expecter) GetSearchRuleTarget(ctx any, uid any) *MockmeilisearchServiceManager_GetSearchRuleTarget_Call {
+	return &MockmeilisearchServiceManager_GetSearchRuleTarget_Call{Call: _e.mock.On("GetSearchRuleTarget", ctx, uid)}
+}
+
+func (_c *MockmeilisearchServiceManager_GetSearchRuleTarget_Call) Run(run func(ctx context.Context, uid string)) *MockmeilisearchServiceManager_GetSearchRuleTarget_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockmeilisearchServiceManager_GetSearchRuleTarget_Call) Return(searchRuleTarget *meilisearch.SearchRuleTarget, err error) *MockmeilisearchServiceManager_GetSearchRuleTarget_Call {
+	_c.Call.Return(searchRuleTarget, err)
+	return _c
+}
+
+func (_c *MockmeilisearchServiceManager_GetSearchRuleTarget_Call) RunAndReturn(run func(ctx context.Context, uid string) (*meilisearch.SearchRuleTarget, error)) *MockmeilisearchServiceManager_GetSearchRuleTarget_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // GetStats provides a mock function for the type MockmeilisearchServiceManager
 func (_mock *MockmeilisearchServiceManager) GetStats(ctx context.Context, param *meilisearch.StatsParams) (*meilisearch.Stats, error) {
 	ret := _mock.Called(ctx, param)

@@ -86,3 +86,22 @@ func (m *meilisearch) DeleteSearchRule(ctx context.Context, uid *string) (*Task,
 
 	return response, nil
 }
+
+func (m *meilisearch) GetSearchRuleTarget(ctx context.Context, uid string) (*SearchRuleTarget, error) {
+	resp := new(SearchRuleTarget)
+
+	req := &internalRequest{
+		endpoint:            fmt.Sprintf("/dynamic-search-rules/%s/target", uid),
+		method:              http.MethodGet,
+		withRequest:         nil,
+		withResponse:        resp,
+		acceptedStatusCodes: []int{http.StatusOK},
+		functionName:        "GetSearchRuleTarget",
+	}
+
+	if err := m.client.executeRequest(ctx, req); err != nil {
+		return nil, err
+	}
+
+	return resp, nil
+}

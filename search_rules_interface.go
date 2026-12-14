@@ -26,4 +26,8 @@ type SearchRulesReader interface {
 	//
 	// docs: https://www.meilisearch.com/docs/reference/api/dynamic-search-rules/get-a-dynamic-search-rule
 	GetSearchRule(ctx context.Context, uid string) (*SearchRule, error)
+
+	// GetSearchRuleTarget returns the current state of a dynamic search rule
+	// and the changes that pending tasks will apply to it
+	GetSearchRuleTarget(ctx context.Context, uid string) (*SearchRuleTarget, error)
 }
