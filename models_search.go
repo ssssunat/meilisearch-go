@@ -32,16 +32,21 @@ type Scale struct {
 }
 
 type SearchRulesResults struct {
-	Results []SearchRule `json:"results"`
-	Offset  int64        `json:"offset"`
-	Limit   int64        `json:"limit"`
-	Total   int64        `json:"total"`
+	Results              []SearchRule `json:"results"`
+	Offset               int64        `json:"offset"`
+	Limit                int64        `json:"limit"`
+	Total                int64        `json:"total"`
+	TotalRuleCount       *int64       `json:"totalRuleCount,omitempty"`
+	TargetTotalRuleCount *int64       `json:"targetTotalRuleCount,omitempty"`
+	NeedsProcessing      *bool        `json:"needsProcessing,omitempty"`
+	TaskUids             []int64      `json:"taskUids,omitempty"`
 }
 
 type SearchRulesParams struct {
-	Offset int64              `json:"offset"`
-	Limit  int64              `json:"limit"`
-	Filter *SearchRulesFilter `json:"filter,omitempty"`
+	Offset     int64              `json:"offset"`
+	Limit      int64              `json:"limit"`
+	Filter     *SearchRulesFilter `json:"filter,omitempty"`
+	ShowTarget bool               `json:"showTarget,omitempty"`
 }
 
 type SearchRulesFilter struct {
@@ -50,12 +55,20 @@ type SearchRulesFilter struct {
 }
 
 type SearchRule struct {
-	Uid         string      `json:"uid"`
-	Description string      `json:"description"`
-	Precedence  int         `json:"precedence"`
-	Active      bool        `json:"active"`
-	Conditions  *Conditions `json:"conditions"`
-	Actions     Actions     `json:"actions"`
+	Uid             string      `json:"uid"`
+	Description     string      `json:"description"`
+	Precedence      int         `json:"precedence"`
+	Active          bool        `json:"active"`
+	Conditions      *Conditions `json:"conditions"`
+	Actions         Actions     `json:"actions"`
+	NeedsProcessing *bool       `json:"needsProcessing,omitempty"`
+}
+
+type SearchRuleTarget struct {
+	Current         *SearchRulesRequest `json:"current"`
+	Target          *SearchRulesRequest `json:"target"`
+	TaskUids        []int64             `json:"taskUids"`
+	NeedsProcessing bool                `json:"needsProcessing"`
 }
 
 type Conditions struct {

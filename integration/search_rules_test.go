@@ -115,6 +115,26 @@ func Test_ListSearchRule(t *testing.T) {
 		assert.NotNil(t, results)
 		assert.Equal(t, len(results.Results), 0)
 	})
+
+	t.Run("list rules with target state", func(t *testing.T) {
+		results, err := sv.ListSearchRules(context.Background(), &meilisearch.SearchRulesParams{
+			Limit:      20,
+			ShowTarget: true,
+		})
+
+		require.NoError(t, err)
+		require.NotNil(t, results.TotalRuleCount)
+		assert.Equal(t, int64(len(uids)), *results.TotalRuleCount)
+		require.NotNil(t, results.TargetTotalRuleCount)
+		assert.Equal(t, int64(len(uids)), *results.TargetTotalRuleCount)
+		require.NotNil(t, results.NeedsProcessing)
+		assert.False(t, *results.NeedsProcessing)
+		assert.Empty(t, results.TaskUids)
+		for _, rule := range results.Results {
+			require.NotNil(t, rule.NeedsProcessing)
+			assert.False(t, *rule.NeedsProcessing)
+		}
+	})
 }
 
 func Test_UpdateSearchRule(t *testing.T) {
@@ -383,5 +403,40 @@ func Test_DeleteSearchRule(t *testing.T) {
 		task, err := sv.DeleteSearchRule(context.Background(), nil)
 		require.NoError(t, err)
 		testWaitForTask(t, sv, task)
+	})
+}
+
+func Test_GetSearchRuleTarget(t *testing.T) {
+	sv := setup(t, "")
+	t.Cleanup(cleanupSearchRules(sv))
+
+	_, err := sv.ExperimentalFeatures().SetDynamicSearchRules(true).Update(context.Background())
+	require.NoError(t, err)
+
+	uid := "black-friday"
+	task, err := sv.UpdateSearchRule(context.Background(), uid, &meilisearch.SearchRulesRequest{
+		Description: "Black Friday rules",
+		Active:      boolPtr(true),
+		Actions: &meilisearch.Actions{
+			Pin: []meilisearch.Pin{{IndexUid: "products", ID: "123", Position: 1}},
+		},
+	})
+	require.NoError(t, err)
+	testWaitForTask(t, sv, task)
+
+	t.Run("no pending tasks", func(t *testing.T) {
+		got, err := sv.GetSearchRuleTarget(context.Background(), uid)
+		require.NoError(t, err)
+		require.NotNil(t, got.Current)
+		assert.Equal(t, "Black Friday rules", got.Current.Description)
+		assert.Equal(t, &meilisearch.SearchRulesRequest{}, got.Target)
+		assert.Empty(t, got.TaskUids)
+		assert.False(t, got.NeedsProcessing)
+	})
+
+	t.Run("unknown rule", func(t *testing.T) {
+		got, err := sv.GetSearchRuleTarget(context.Background(), "unknown")
+		require.Error(t, err)
+		assert.Nil(t, got)
 	})
 }

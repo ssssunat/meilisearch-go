@@ -769,6 +769,8 @@ list_dynamic_search_rules_1: |-
   client.ListSearchRules(&meilisearch.SearchRulesParams{})
 get_dynamic_search_rule_1: |-
   client.GetSearchRule("black-friday")
+get_dynamic_search_rule_target_1: |-
+  client.GetSearchRuleTarget("black-friday")
 patch_dynamic_search_rule_1: |-
   active := true
   isEmpty := true
